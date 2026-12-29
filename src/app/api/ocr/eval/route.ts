@@ -3,6 +3,8 @@ import fs from "node:fs/promises";
 import path from "node:path";
 import { extractWithGemmaLocal } from "@/lib/gemma-ocr";
 
+export const runtime = "nodejs";
+
 export async function GET(req: Request) {
   const url = new URL(req.url);
   const sample = Math.min(Number(url.searchParams.get("sample") ?? 5), 20);

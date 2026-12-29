@@ -3,6 +3,8 @@ import fs from "node:fs/promises";
 import path from "node:path";
 import { DEMO_CHALLAN } from "@/lib/gemma-ocr";
 
+export const runtime = "nodejs";
+
 export async function GET() {
   const imgPath = path.join(process.cwd(), "data", "eval", "img_0001.png");
   const labelPath = path.join(process.cwd(), "data", "eval", "label_0001.json");

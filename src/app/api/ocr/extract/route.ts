@@ -1,6 +1,8 @@
 import { NextRequest, NextResponse } from "next/server";
 import { extractChallanSmart } from "@/lib/ocr-router";
 
+export const runtime = "nodejs";
+
 export async function POST(req: NextRequest) {
   try {
     const body = (await req.json()) as { imageBase64?: string; mimeType?: string };

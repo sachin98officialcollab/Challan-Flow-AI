@@ -1,5 +1,7 @@
 import { NextResponse } from "next/server";
 
+export const runtime = "nodejs";
+
 export async function GET() {
   const host = process.env.OLLAMA_HOST ?? "http://localhost:11434";
   const defaultModel = process.env.GEMMA_MODEL ?? "gemma3:4b";

@@ -2,6 +2,8 @@ import { NextRequest, NextResponse } from "next/server";
 import { runReconcileAgent, type LotState } from "@/lib/agent-reconciler";
 import { parseExtractedChallan } from "@/lib/gemma-ocr";
 
+export const runtime = "nodejs";
+
 export async function POST(req: NextRequest) {
   try {
     const body = (await req.json()) as {
