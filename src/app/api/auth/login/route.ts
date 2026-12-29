@@ -5,16 +5,15 @@ export const dynamic = "force-dynamic";
 
 export async function POST(req: NextRequest) {
   const body = await req.json().catch(() => ({}));
-  const email = String(body.email ?? "sachin98official@gmail.com").trim().toLowerCase();
+  const email = String(body.email ?? "vikram@suratsmoke.in").trim().toLowerCase();
   const isOwner = email.includes("owner") || email.includes("sachin98official");
 
   const res = NextResponse.json({
     ok: true,
     success: true,
     redirectTo: "/app",
-    demo: true,
     user: {
-      id: isOwner ? "demo-owner" : "demo-user",
+      id: isOwner ? "demo-owner" : "demo-user-1",
       name: isOwner ? "Platform Owner" : "Vikram Patel",
       email,
       role: isOwner ? "PLATFORM_OWNER" : "FACTORY_ADMIN",

@@ -232,29 +232,6 @@ export const DEMO_CHALLANS = [
     excessValue: 0,
     createdAt: "2026-08-15T10:00:00.000Z",
   },
-  {
-    id: "challan-3",
-    tenantId: "demo-tenant-1",
-    challanNo: "DC-001",
-    direction: "OUTWARD",
-    status: "OPEN",
-    challanDate: "2026-03-06",
-    vehicleNo: "TN-09-AB-1111",
-    eWayBillNo: "EWB-2201-1109",
-    partyId: "party-2",
-    party: DEMO_PARTIES[1],
-    lines: [
-      { id: "line-3a", lotCode: "LOT-KURTI-001", description: "Plain Kurti", hsn: "62114210", qty: 10, unit: "PCS", rate: 10, amount: 100 },
-      { id: "line-3b", lotCode: "LOT-GOWN-002", description: "Dressing Gown", hsn: "610729", qty: 13, unit: "PCS", rate: 10, amount: 130 },
-      { id: "line-3c", lotCode: "LOT-SKIRT-003", description: "Skirts", hsn: "62044990", qty: 21, unit: "PCS", rate: 10, amount: 210 },
-    ],
-    totalQty: 44,
-    totalAmount: 440,
-    shrinkagePct: 0,
-    excessQty: 0,
-    excessValue: 0,
-    createdAt: "2026-03-06T10:00:00.000Z",
-  },
 ];
 
 export const DEMO_DEBIT_NOTES = [
@@ -291,7 +268,7 @@ export const DEMO_DASHBOARD = {
     activeWorkers: 3,
     openLots: 3,
     totalLots: 4,
-    monthlyChallans: 3,
+    monthlyChallans: 2,
     recoveryAmount: 12070,
   },
   stats: {

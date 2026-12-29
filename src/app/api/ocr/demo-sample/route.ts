@@ -1,9 +1,7 @@
 import { NextResponse } from "next/server";
 import { DEMO_CHALLAN } from "@/lib/gemma-ocr";
-
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
-
 export async function GET() {
   return NextResponse.json({
     imageBase64:

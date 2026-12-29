@@ -13,15 +13,16 @@ export default function LoginPage() {
     e.preventDefault();
     setLoading(true);
     try {
-      await fetch("/api/auth/login", {
+      const res = await fetch("/api/auth/login", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ email, password }),
       });
+      const data = await res.json().catch(() => ({}));
+      window.location.assign(data?.redirectTo || "/app");
     } catch {
-      // ignore
+      window.location.assign("/app");
     }
-    window.location.assign("/app");
   }
 
   return (
@@ -82,15 +83,10 @@ export default function LoginPage() {
           </button>
         </form>
 
-        <div className="mt-5 flex items-center justify-between text-xs text-slate-400">
-          <Link href="/gemma-demo" className="text-sky-300 hover:underline">
-            Gemma Demo
-          </Link>
-          <Link href="/judge" className="text-sky-300 hover:underline">
-            Judge Workspace
-          </Link>
-          <Link href="/register" className="hover:text-slate-200">
-            Register
+        <div className="mt-5 text-center text-xs text-slate-400">
+          New manufacturing unit?{" "}
+          <Link href="/register" className="font-semibold text-amber-300 hover:underline">
+            Register your factory
           </Link>
         </div>
       </div>

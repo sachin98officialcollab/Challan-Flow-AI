@@ -2,67 +2,35 @@
 
 import { useEffect, useState } from "react";
 
-const DEFAULT_FEATURES = [
-  "Job-Work Challans",
-  "OCR Lot Capture",
-  "Wastage Holds",
-  "GST ITC-04 Sync",
-] as const;
-
-export function FeatureFlipText({
-  items = DEFAULT_FEATURES,
-  intervalMs = 2600,
-  className = "",
-}: {
-  items?: readonly string[];
+interface FeatureFlipTextProps {
+  items: readonly string[];
   intervalMs?: number;
   className?: string;
-}) {
+}
+
+export function FeatureFlipText({
+  items,
+  intervalMs = 2600,
+  className = "",
+}: FeatureFlipTextProps) {
   const [index, setIndex] = useState(0);
-  const [visible, setVisible] = useState(true);
 
   useEffect(() => {
-    if (items.length <= 1) return;
-
-    let timeoutId: number | undefined;
-    const intervalId = window.setInterval(() => {
-      setVisible(false);
-      timeoutId = window.setTimeout(() => {
-        setIndex((prev) => (prev + 1) % items.length);
-        setVisible(true);
-      }, 220);
+    if (!items.length) return;
+    const id = window.setInterval(() => {
+      setIndex((i) => (i + 1) % items.length);
     }, intervalMs);
+    return () => window.clearInterval(id);
+  }, [items, intervalMs]);
 
-    return () => {
-      window.clearInterval(intervalId);
-      if (timeoutId) window.clearTimeout(timeoutId);
-    };
-  }, [items.length, intervalMs]);
-
-  const current = items[index] ?? "";
+  if (!items.length) return null;
 
   return (
     <span
-      aria-live="polite"
-      style={{ perspective: "900px" }}
-      className={`inline-grid align-bottom ${className}`}
+      key={index}
+      className={`inline-block animate-feature-flip text-sky-300 ${className}`}
     >
-      <span
-        key={`${index}-${current}`}
-        style={{
-          transformStyle: "preserve-3d",
-          transformOrigin: "50% 100%",
-          transform: visible
-            ? "rotateX(0deg) translateY(0px)"
-            : "rotateX(-75deg) translateY(8px)",
-          opacity: visible ? 1 : 0,
-          transition:
-            "transform 420ms cubic-bezier(0.22, 1, 0.36, 1), opacity 260ms ease",
-        }}
-        className="text-liquid-gradient inline-block whitespace-nowrap"
-      >
-        {current}
-      </span>
+      {items[index]}
     </span>
   );
 }
