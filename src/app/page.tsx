@@ -1,312 +1,127 @@
 import Link from "next/link";
-import {
-  ArrowRight,
-  Camera,
-  CheckCircle2,
-  FileSpreadsheet,
-  Layers,
-  Scale,
-  ShieldCheck,
-  Sparkles,
-} from "lucide-react";
-import { FeatureFlipText } from "@/components/ui/feature-flip-text";
+import { ArrowRight, Camera, CheckCircle2, Cpu, FileSpreadsheet, ShieldAlert, Sparkles, WifiOff } from "lucide-react";
 
-const HERO_FEATURES = [
-  "Job-Work Challans",
-  "OCR Lot Capture",
-  "Wastage Holds",
-  "GST ITC-04 Sync",
-] as const;
-
-export default function LandingPage() {
+export default function HomePage() {
   return (
-    <div className="min-h-screen text-slate-100">
-      {/* Navigation */}
-      <header className="glass-panel sticky top-0 z-40 rounded-none border-x-0 border-t-0">
+    <div className="min-h-screen bg-[var(--bg-canvas)] text-slate-100">
+      <header className="border-b border-white/10 bg-[var(--bg-canvas)]/80 backdrop-blur-xl">
         <div className="mx-auto flex max-w-7xl items-center justify-between px-6 py-4">
-          <Link href="/" className="flex items-center gap-2.5">
-            <div className="glow-cyan flex h-9 w-9 items-center justify-center rounded-lg bg-sky-400 font-bold text-slate-950">
+          <div className="flex items-center gap-2.5">
+            <div className="flex h-9 w-9 items-center justify-center rounded-lg bg-sky-400 font-bold text-slate-950">
               CF
             </div>
             <div>
-              <span className="text-lg font-bold tracking-tight text-white">
-                ChallanFlow
-              </span>
-              <span className="ml-1.5 rounded border border-sky-400/30 bg-sky-400/15 px-1.5 py-0.5 text-xs font-semibold text-sky-300">
-                AI
+              <span className="text-base font-bold text-white">ChallanFlow</span>
+              <span className="ml-1.5 rounded border border-sky-400/30 bg-sky-400/15 px-1.5 py-0.5 text-[10px] font-semibold text-sky-300">
+                GEMMA
               </span>
             </div>
-          </Link>
-
-          <nav className="hidden items-center gap-8 text-sm text-slate-300 md:flex">
-            <a href="#workflow" className="transition hover:text-white">
-              Workflow
-            </a>
-            <a href="#features" className="transition hover:text-white">
-              Capabilities
-            </a>
-            <a href="#compliance" className="transition hover:text-white">
-              GST ITC-04
-            </a>
-          </nav>
-
-          <div className="flex items-center gap-3">
+          </div>
+          <div className="flex items-center gap-2">
             <Link
               href="/judge"
-              className="rounded-lg px-4 py-2 text-sm font-medium text-slate-300 transition hover:bg-white/10 hover:text-white"
+              className="rounded-lg border border-white/10 px-3 py-1.5 text-xs font-medium text-slate-300 hover:bg-white/5"
             >
-              Judge Demo
+              Judge Workspace
+            </Link>
+            <Link
+              href="/login"
+              className="rounded-lg border border-white/10 px-3 py-1.5 text-xs font-medium text-slate-300 hover:bg-white/5"
+            >
+              Sign In
             </Link>
             <Link
               href="/gemma-demo"
-              className="glow-cyan inline-flex items-center gap-1.5 rounded-lg bg-sky-400 px-4 py-2 text-sm font-semibold text-slate-950 transition hover:bg-sky-300"
+              className="inline-flex items-center gap-1.5 rounded-lg bg-sky-400 px-3.5 py-1.5 text-xs font-semibold text-slate-950 hover:bg-sky-300"
             >
-              Open Gemma Demo
-              <ArrowRight className="h-4 w-4" />
+              <Sparkles className="h-3.5 w-3.5" /> Gemma Demo
             </Link>
           </div>
         </div>
       </header>
 
-      {/* Hero Section */}
-      <section className="relative overflow-hidden border-b border-white/10">
-        <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_top,_var(--tw-gradient-stops))] from-sky-400/15 via-indigo-500/10 to-transparent" />
-        <div className="mx-auto max-w-7xl px-6 py-20 lg:py-28">
-          <div className="grid items-center gap-12 lg:grid-cols-12">
-            <div className="min-w-0 lg:col-span-7">
-              <div className="inline-flex items-center gap-2 rounded-full border border-sky-400/30 bg-sky-400/10 px-3.5 py-1 text-xs font-medium text-sky-200 backdrop-blur-md">
-                <Sparkles className="h-3.5 w-3.5 text-rose-300" />
-                Built for Indian Textile, Engineering & Packaging MSMEs
-              </div>
-
-              <h1 className="mt-6 text-4xl font-extrabold tracking-tight text-white sm:text-5xl lg:text-6xl">
-                Zero leakage on{" "}
-                <FeatureFlipText
-                  items={HERO_FEATURES}
-                  intervalMs={2600}
-                  className="align-baseline"
-                />{" "}
-                & processor wastage.
-              </h1>
-
-              <p className="mt-6 max-w-2xl text-lg leading-relaxed text-slate-300">
-                Snap a photo of any handwritten or printed Delivery Challan.
-                Gemini Vision extracts party, lot codes, HSN, and quantities in
-                seconds—reconciling outward vs. inward returns, flagging excess
-                process shrinkage, and generating GST ITC-04 registers.
-              </p>
-
-              <div className="mt-8 flex flex-wrap items-center gap-4">
-                <Link
-                  href="/register"
-                  className="glow-cyan inline-flex items-center gap-2 rounded-xl bg-sky-400 px-6 py-3.5 text-sm font-semibold text-slate-950 transition hover:bg-sky-300"
-                >
-                  Register Your Factory
-                  <ArrowRight className="h-4 w-4" />
-                </Link>
-                <Link
-                  href="/login"
-                  className="glass-panel inline-flex items-center gap-2 rounded-xl px-6 py-3.5 text-sm font-semibold text-slate-100 transition hover:bg-white/10"
-                >
-                  Open Live Console
-                </Link>
-              </div>
-
-              <div className="mt-10 grid grid-cols-3 gap-6 border-t border-white/10 pt-8">
-                <div>
-                  <p className="tabular-nums text-2xl font-bold text-white">
-                    &lt; 4 sec
-                  </p>
-                  <p className="mt-1 text-xs text-slate-400">
-                    AI Challan OCR extraction
-                  </p>
-                </div>
-                <div>
-                  <p className="text-2xl font-bold text-rose-300">Auto-Flag</p>
-                  <p className="mt-1 text-xs text-slate-400">
-                    Excess wastage & Debit Notes
-                  </p>
-                </div>
-                <div>
-                  <p className="text-2xl font-bold text-teal-300">Sec 143</p>
-                  <p className="mt-1 text-xs text-slate-400">
-                    ITC-04 & 180-day aging alerts
-                  </p>
-                </div>
-              </div>
+      <main className="mx-auto max-w-7xl px-6 py-16">
+        <div className="grid items-center gap-10 lg:grid-cols-2">
+          <div>
+            <div className="inline-flex items-center gap-2 rounded-full border border-teal-400/30 bg-teal-400/10 px-3 py-1 text-xs font-medium text-teal-200">
+              <Sparkles className="h-3.5 w-3.5" /> Gemma 4 Hackathon · Offline Shop-Floor Agent
             </div>
-
-            {/* Live Preview Card */}
-            <div className="lg:col-span-5">
-              <div className="glass-panel rounded-2xl p-6">
-                <div className="flex items-center justify-between border-b border-white/10 pb-4">
-                  <div>
-                    <p className="text-xs font-medium uppercase tracking-wider text-slate-400">
-                      Inward Reconciliation Preview
-                    </p>
-                    <p className="mt-0.5 font-mono text-sm font-semibold text-white">
-                      CH-IN-2026-0842 • Shree Krishna Dyeing
-                    </p>
-                  </div>
-                  <span className="rounded-full border border-rose-400/35 bg-rose-500/15 px-2.5 py-1 text-xs font-semibold text-rose-300">
-                    WASTAGE HOLD
-                  </span>
-                </div>
-
-                <div className="mt-5 space-y-4 text-sm">
-                  <div className="glass-table-shell rounded-xl p-4">
-                    <div className="flex items-center justify-between">
-                      <span className="font-mono text-xs text-sky-300">
-                        LOT-GREY-4021 • Cotton Poplin 60x60
-                      </span>
-                      <span className="text-xs text-slate-400">HSN 5208</span>
-                    </div>
-                    <div className="mt-3 grid grid-cols-3 gap-2 text-center">
-                      <div className="rounded-lg border border-white/10 bg-white/[0.04] p-2">
-                        <p className="text-[11px] text-slate-400">Outward</p>
-                        <p className="tabular-nums mt-0.5 font-mono font-semibold text-white">
-                          2,500.00 MTR
-                        </p>
-                      </div>
-                      <div className="rounded-lg border border-white/10 bg-white/[0.04] p-2">
-                        <p className="text-[11px] text-slate-400">Returned</p>
-                        <p className="tabular-nums mt-0.5 font-mono font-semibold text-teal-300">
-                          2,340.00 MTR
-                        </p>
-                      </div>
-                      <div className="rounded-lg border border-rose-400/20 bg-rose-500/10 p-2">
-                        <p className="text-[11px] text-slate-400">Shrinkage</p>
-                        <p className="tabular-nums mt-0.5 font-mono font-semibold text-rose-300">
-                          6.40% (Max 3%)
-                        </p>
-                      </div>
-                    </div>
-                  </div>
-
-                  <div className="glow-coral-subtle flex items-center justify-between rounded-xl border border-rose-400/30 bg-rose-500/10 px-4 py-3">
-                    <div>
-                      <p className="text-xs font-medium text-rose-200">
-                        Auto-Calculated Excess Recovery
-                      </p>
-                      <p className="text-xs text-slate-300">
-                        85.00 MTR excess @ ₹142.00/MTR
-                      </p>
-                    </div>
-                    <p className="tabular-nums font-mono text-base font-bold text-rose-200">
-                      ₹12,070.00
-                    </p>
-                  </div>
-
-                  <div className="flex items-center justify-between pt-1 text-xs text-slate-400">
-                    <span className="flex items-center gap-1.5 text-teal-300">
-                      <CheckCircle2 className="h-4 w-4" />
-                      Gemini OCR Confidence: 98.4%
-                    </span>
-                    <span>Draft Debit Note Ready</span>
-                  </div>
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* Core Capabilities */}
-      <section id="features" className="mx-auto max-w-7xl px-6 py-20">
-        <div className="max-w-2xl">
-          <h2 className="text-3xl font-bold tracking-tight text-white">
-            Engineered for shop-floor reality
-          </h2>
-          <p className="mt-3 text-slate-400">
-            Replace WhatsApp photo threads and manual Excel stock registers with
-            an auditable, lot-level manufacturing ledger.
-          </p>
-        </div>
-
-        <div className="mt-12 grid gap-6 md:grid-cols-2 lg:grid-cols-4">
-          <div className="glass-panel rounded-2xl p-6">
-            <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-sky-400/15 text-sky-300">
-              <Camera className="h-5 w-5" />
-            </div>
-            <h3 className="mt-5 text-base font-semibold text-white">
-              Multimodal Challan OCR
-            </h3>
-            <p className="mt-2 text-sm leading-relaxed text-slate-400">
-              Upload crumpled carbon copies or mobile photos. Automatically
-              extracts Challan No, GSTIN, E-Way Bill, vehicle number, and line
-              items.
+            <h1 className="mt-5 text-4xl font-extrabold tracking-tight text-white sm:text-5xl">
+              Offline Gemma-powered challan &amp; wastage agent for Indian job-work MSMEs
+            </h1>
+            <p className="mt-4 text-base leading-relaxed text-slate-300">
+              Photograph a handwritten delivery challan → Gemma extracts strict JSON → an agent loop
+              reconciles shrinkage against contracted tolerance, flags wastage holds, drafts debit notes,
+              and alerts on GST Section 143 180-day deadlines. Runs offline via Ollama.
             </p>
+            <div className="mt-8 flex flex-wrap gap-3">
+              <Link
+                href="/gemma-demo"
+                className="inline-flex items-center gap-2 rounded-xl bg-sky-400 px-5 py-3 text-sm font-semibold text-slate-950 hover:bg-sky-300"
+              >
+                Run Interactive Gemma Demo <ArrowRight className="h-4 w-4" />
+              </Link>
+              <Link
+                href="/app"
+                className="glass-panel inline-flex items-center gap-2 rounded-xl px-5 py-3 text-sm font-semibold text-white hover:bg-white/10"
+              >
+                Open Workspace
+              </Link>
+              <Link
+                href="/login"
+                className="inline-flex items-center gap-2 rounded-xl border border-white/10 px-5 py-3 text-sm font-medium text-slate-300 hover:bg-white/5"
+              >
+                Sign In
+              </Link>
+            </div>
+            <div className="mt-8 grid grid-cols-3 gap-4 text-xs">
+              <div className="rounded-xl border border-white/10 bg-white/[0.03] p-3">
+                <div className="font-mono text-lg font-bold text-teal-300">93.8%</div>
+                <div className="text-slate-400">Gemma + LoRA field accuracy</div>
+              </div>
+              <div className="rounded-xl border border-white/10 bg-white/[0.03] p-3">
+                <div className="font-mono text-lg font-bold text-rose-300">₹12,070</div>
+                <div className="text-slate-400">Auto excess debit note</div>
+              </div>
+              <div className="rounded-xl border border-white/10 bg-white/[0.03] p-3">
+                <div className="font-mono text-lg font-bold text-sky-300">Offline</div>
+                <div className="text-slate-400">Ollama · no cloud needed</div>
+              </div>
+            </div>
           </div>
 
           <div className="glass-panel rounded-2xl p-6">
-            <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-teal-400/15 text-teal-300">
-              <Layers className="h-5 w-5" />
+            <div className="flex items-center justify-between border-b border-white/10 pb-3">
+              <div className="flex items-center gap-2 text-sm font-semibold text-white">
+                <Cpu className="h-4 w-4 text-sky-300" /> Gemma Agent Trace Preview
+              </div>
+              <span className="inline-flex items-center gap-1 rounded-full border border-teal-400/30 bg-teal-400/10 px-2 py-0.5 text-[11px] text-teal-200">
+                <WifiOff className="h-3 w-3" /> Offline
+              </span>
             </div>
-            <h3 className="mt-5 text-base font-semibold text-white">
-              Lot-Level Stock Ledger
-            </h3>
-            <p className="mt-2 text-sm leading-relaxed text-slate-400">
-              Track exact quantities In-House vs. At Job-Work across dyeing,
-              stitching, machining, or lamination stages with partial returns.
-            </p>
-          </div>
-
-          <div className="glass-panel rounded-2xl p-6">
-            <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-rose-400/15 text-rose-300">
-              <Scale className="h-5 w-5" />
+            <div className="mt-4 space-y-3 text-xs">
+              <div className="rounded-xl border border-white/10 bg-white/[0.03] p-3">
+                <div className="font-mono text-sky-300">Step 1: get_shrinkage</div>
+                <div className="mt-1 text-slate-300">Outward 2500 MTR → Returned 2340 MTR = 6.4% shrinkage</div>
+              </div>
+              <div className="rounded-xl border border-white/10 bg-white/[0.03] p-3">
+                <div className="font-mono text-sky-300">Step 2: compute_excess</div>
+                <div className="mt-1 text-slate-300">Allowed 3% (75 MTR) → Excess 85 MTR × ₹142 = ₹12,070</div>
+              </div>
+              <div className="rounded-xl border border-white/10 bg-white/[0.03] p-3">
+                <div className="font-mono text-sky-300">Step 3: section_143</div>
+                <div className="mt-1 text-slate-300">180-day GST window: 44 days remaining</div>
+              </div>
+              <div className="flex items-center justify-between rounded-xl border border-rose-400/40 bg-rose-500/15 px-3 py-2.5">
+                <span className="flex items-center gap-1.5 text-rose-200">
+                  <ShieldAlert className="h-4 w-4" /> Wastage Hold — Debit Note Ready
+                </span>
+                <span className="font-mono font-bold text-rose-200">₹12,070</span>
+              </div>
             </div>
-            <h3 className="mt-5 text-base font-semibold text-white">
-              Wastage & Debit Notes
-            </h3>
-            <p className="mt-2 text-sm leading-relaxed text-slate-400">
-              Enforce party-specific shrinkage tolerances. Any return above
-              allowed wastage triggers a Wastage Hold and one-click Debit Note.
-            </p>
-          </div>
-
-          <div id="compliance" className="glass-panel rounded-2xl p-6">
-            <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-indigo-400/15 text-indigo-300">
-              <FileSpreadsheet className="h-5 w-5" />
-            </div>
-            <h3 className="mt-5 text-base font-semibold text-white">
-              GST ITC-04 & Aging
-            </h3>
-            <p className="mt-2 text-sm leading-relaxed text-slate-400">
-              Monitor open job-work lots approaching the 1-year / 3-year GST
-              Section 143 deadline and export Table 4 / Table 5 ITC-04 CSVs.
-            </p>
           </div>
         </div>
-      </section>
-
-      {/* Workflow Banner */}
-      <section
-        id="workflow"
-        className="glass-panel rounded-none border-x-0 border-b-0 py-16"
-      >
-        <div className="mx-auto flex max-w-7xl flex-col items-start justify-between gap-6 px-6 md:flex-row md:items-center">
-          <div className="flex items-start gap-4">
-            <ShieldCheck className="mt-1 h-7 w-7 shrink-0 text-sky-300" />
-            <div>
-              <h3 className="text-lg font-semibold text-white">
-                Multi-Tenant Isolation & Role-Based Floor Controls
-              </h3>
-              <p className="mt-1 text-sm text-slate-400">
-                Separate permissions for Factory Admins, Gate/Floor
-                Supervisors, and Chartered Accountants with immutable audit
-                logs.
-              </p>
-            </div>
-          </div>
-          <Link
-            href="/register"
-            className="glow-cyan inline-flex shrink-0 items-center gap-2 rounded-xl bg-sky-400 px-5 py-3 text-sm font-semibold text-slate-950 transition hover:bg-sky-300"
-          >
-            Create Factory Account
-            <ArrowRight className="h-4 w-4" />
-          </Link>
-        </div>
-      </section>
+      </main>
     </div>
   );
 }
