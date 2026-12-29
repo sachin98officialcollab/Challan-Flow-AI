@@ -1,0 +1,247 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+// ───────────────────────────── Enums ─────────────────────────────
+
+enum Role {
+  PLATFORM_OWNER
+  FACTORY_ADMIN
+  FLOOR_SUPERVISOR
+  ACCOUNTANT
+}
+
+enum PlanTier {
+  STARTER
+  GROWTH
+  ENTERPRISE
+}
+
+enum TenantStatus {
+  PENDING
+  ACTIVE
+  SUSPENDED
+}
+
+enum IndustryType {
+  TEXTILE
+  ENGINEERING
+  PACKAGING
+  OTHER
+}
+
+enum Unit {
+  MTR
+  KG
+  PCS
+  ROLL
+}
+
+enum LotStatus {
+  IN_HOUSE
+  AT_JOB_WORK
+  PARTIAL_RETURNED
+  COMPLETED
+}
+
+enum ChallanDirection {
+  OUTWARD
+  INWARD
+}
+
+enum ChallanStatus {
+  DRAFT
+  VERIFIED
+  WASTAGE_HOLD
+}
+
+enum DebitNoteStatus {
+  ISSUED
+  SETTLED
+}
+
+// ───────────────────────────── Models ─────────────────────────────
+
+model Tenant {
+  id           String       @id @default(cuid())
+  name         String
+  gstin        String?      @unique
+  stateCode    String       @db.VarChar(2)
+  city         String?
+  address      String?
+  industryType IndustryType @default(TEXTILE)
+  planTier     PlanTier     @default(STARTER)
+  status       TenantStatus @default(PENDING)
+  trialEndsAt  DateTime?
+  createdAt    DateTime     @default(now())
+  updatedAt    DateTime     @updatedAt
+
+  users        User[]
+  parties      Party[]
+  lots         MaterialLot[]
+  challans     Challan[]
+  challanLines ChallanLine[]
+  debitNotes   DebitNote[]
+  auditLogs    AuditLog[]
+
+  @@index([status])
+}
+
+model User {
+  id           String   @id @default(cuid())
+  tenantId     String?
+  name         String
+  email        String   @unique
+  phone        String?
+  passwordHash String
+  role         Role
+  tokenVersion Int      @default(1)
+  isActive     Boolean  @default(true)
+  createdAt    DateTime @default(now())
+
+  tenant   Tenant?   @relation(fields: [tenantId], references: [id])
+  challans Challan[] @relation("ChallanCreator")
+
+  @@index([tenantId])
+}
+
+model Party {
+  id                String   @id @default(cuid())
+  tenantId          String
+  name              String
+  gstin             String?
+  phone             String?
+  city              String?
+  processType       String
+  allowedWastagePct Decimal  @default(3.00) @db.Decimal(5, 2)
+  creditDays        Int      @default(30)
+  createdAt         DateTime @default(now())
+
+  tenant     Tenant      @relation(fields: [tenantId], references: [id])
+  challans   Challan[]
+  debitNotes DebitNote[]
+
+  @@unique([tenantId, name])
+  @@index([tenantId])
+}
+
+model MaterialLot {
+  id           String    @id @default(cuid())
+  tenantId     String
+  lotCode      String
+  itemName     String
+  hsnCode      String?
+  unit         Unit
+  unitValue    Decimal   @default(0) @db.Decimal(12, 2)
+  initialQty   Decimal   @default(0) @db.Decimal(12, 3)
+  inHouseQty   Decimal   @default(0) @db.Decimal(12, 3)
+  atJobWorkQty Decimal   @default(0) @db.Decimal(12, 3)
+  wastageQty   Decimal   @default(0) @db.Decimal(12, 3)
+  status       LotStatus @default(IN_HOUSE)
+  createdAt    DateTime  @default(now())
+
+  tenant Tenant        @relation(fields: [tenantId], references: [id])
+  lines  ChallanLine[]
+
+  @@unique([tenantId, lotCode])
+  @@index([tenantId, status])
+}
+
+model Challan {
+  id           String           @id @default(cuid())
+  tenantId     String
+  partyId      String
+  challanNo    String
+  challanDate  DateTime
+  direction    ChallanDirection
+  vehicleNo    String?
+  ewayBillNo   String?
+  imageUrl     String?
+  aiConfidence Float?
+  status       ChallanStatus    @default(DRAFT)
+  notes        String?
+  createdById  String
+  createdAt    DateTime         @default(now())
+
+  tenant     Tenant        @relation(fields: [tenantId], references: [id])
+  party      Party         @relation(fields: [partyId], references: [id])
+  createdBy  User          @relation("ChallanCreator", fields: [createdById], references: [id])
+  lines      ChallanLine[]
+  debitNotes DebitNote[]
+
+  @@unique([tenantId, partyId, direction, challanNo])
+  @@index([tenantId, challanDate])
+  @@index([tenantId, status])
+  @@index([partyId])
+}
+
+model ChallanLine {
+  id                String   @id @default(cuid())
+  tenantId          String
+  challanId         String
+  lotId             String
+  processStage      String?
+  sentQty           Decimal  @default(0) @db.Decimal(12, 3)
+  receivedQty       Decimal  @default(0) @db.Decimal(12, 3)
+  wastageQty        Decimal  @default(0) @db.Decimal(12, 3)
+  actualWastagePct  Decimal  @default(0) @db.Decimal(5, 2)
+  allowedWastagePct Decimal  @default(0) @db.Decimal(5, 2)
+  isExcessWastage   Boolean  @default(false)
+  jobWorkRate       Decimal  @default(0) @db.Decimal(12, 2)
+  gstRate           Decimal  @default(0) @db.Decimal(5, 2)
+  balanceQty        Decimal  @default(0) @db.Decimal(12, 3)
+  outwardLineId     String?
+
+  tenant      Tenant        @relation(fields: [tenantId], references: [id])
+  challan     Challan       @relation(fields: [challanId], references: [id], onDelete: Cascade)
+  lot         MaterialLot   @relation(fields: [lotId], references: [id])
+  outwardLine ChallanLine?  @relation("LineSettlement", fields: [outwardLineId], references: [id])
+  settlements ChallanLine[] @relation("LineSettlement")
+
+  @@index([tenantId, lotId])
+  @@index([challanId])
+  @@index([outwardLineId])
+  @@index([tenantId, balanceQty])
+}
+
+model DebitNote {
+  id              String          @id @default(cuid())
+  tenantId        String
+  partyId         String
+  challanId       String
+  debitNoteNo     String
+  excessQty       Decimal         @db.Decimal(12, 3)
+  deductionAmount Decimal         @db.Decimal(12, 2)
+  reason          String
+  status          DebitNoteStatus @default(ISSUED)
+  createdAt       DateTime        @default(now())
+
+  tenant  Tenant  @relation(fields: [tenantId], references: [id])
+  party   Party   @relation(fields: [partyId], references: [id])
+  challan Challan @relation(fields: [challanId], references: [id])
+
+  @@unique([tenantId, debitNoteNo])
+  @@index([tenantId, status])
+  @@index([challanId])
+}
+
+model AuditLog {
+  id         String   @id @default(cuid())
+  tenantId   String?
+  actorId    String?
+  action     String
+  entityType String
+  entityId   String?
+  metadata   Json     @default("{}")
+  createdAt  DateTime @default(now())
+
+  tenant Tenant? @relation(fields: [tenantId], references: [id])
+
+  @@index([tenantId, createdAt])
+  @@index([entityType, entityId])
+  @@index([action, createdAt])
+}

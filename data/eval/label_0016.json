@@ -1,0 +1,46 @@
+{
+  "challanNo": "CH-IN-2026-0016",
+  "direction": "INWARD",
+  "challanDate": "2026-12-05",
+  "vehicleNo": "MH-38-AB-9895",
+  "eWayBillNo": "EWB-4696-2094",
+  "party": {
+    "name": "Om Sai Processing",
+    "gstin": "24AAOCS9876L1Z8",
+    "state": "GJ"
+  },
+  "lines": [
+    {
+      "lotCode": "LOT-PACK-3301",
+      "description": "Corrugated Box 5-ply",
+      "hsn": "4819",
+      "qty": 1237.19,
+      "unit": "ROLL",
+      "rate": 216.02,
+      "amount": 267257.78
+    },
+    {
+      "lotCode": "LOT-DYED-7710",
+      "description": "Dyed Viscose 44in",
+      "hsn": "5407",
+      "qty": 412.73,
+      "unit": "ROLL",
+      "rate": 270.14,
+      "amount": 111494.88
+    },
+    {
+      "lotCode": "LOT-MACH-9088",
+      "description": "CNC Machined Flange",
+      "hsn": "7326",
+      "qty": 961.98,
+      "unit": "PCS",
+      "rate": 425.23,
+      "amount": 409062.76
+    }
+  ],
+  "_confidence": {
+    "challanNo": 0.96,
+    "party.gstin": 0.95,
+    "lines.0.qty": 0.94
+  }
+}

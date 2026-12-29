@@ -1,0 +1,28 @@
+{
+  "challanNo": "CH-IN-2026-0007",
+  "direction": "INWARD",
+  "challanDate": "2026-12-21",
+  "vehicleNo": "MH-28-AB-3967",
+  "eWayBillNo": "EWB-5348-1308",
+  "party": {
+    "name": "Laxmi Weaving Mills",
+    "gstin": "33AALFW5555M1Z1",
+    "state": "TN"
+  },
+  "lines": [
+    {
+      "lotCode": "LOT-MACH-9088",
+      "description": "CNC Machined Flange",
+      "hsn": "7326",
+      "qty": 1046.72,
+      "unit": "MTR",
+      "rate": 288.6,
+      "amount": 302083.39
+    }
+  ],
+  "_confidence": {
+    "challanNo": 0.96,
+    "party.gstin": 0.95,
+    "lines.0.qty": 0.94
+  }
+}

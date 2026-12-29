@@ -1,0 +1,28 @@
+{
+  "challanNo": "CH-OUT-2026-0009",
+  "direction": "OUTWARD",
+  "challanDate": "2026-12-01",
+  "vehicleNo": "MH-31-AB-5979",
+  "eWayBillNo": "EWB-7201-1218",
+  "party": {
+    "name": "Laxmi Weaving Mills",
+    "gstin": "33AALFW5555M1Z1",
+    "state": "TN"
+  },
+  "lines": [
+    {
+      "lotCode": "LOT-PACK-3301",
+      "description": "Corrugated Box 5-ply",
+      "hsn": "4819",
+      "qty": 1669.94,
+      "unit": "ROLL",
+      "rate": 46.9,
+      "amount": 78320.19
+    }
+  ],
+  "_confidence": {
+    "challanNo": 0.96,
+    "party.gstin": 0.95,
+    "lines.0.qty": 0.94
+  }
+}

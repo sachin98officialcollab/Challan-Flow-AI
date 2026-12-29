@@ -1,0 +1,28 @@
+{
+  "challanNo": "CH-IN-2026-0011",
+  "direction": "INWARD",
+  "challanDate": "2026-12-28",
+  "vehicleNo": "MH-36-AB-9440",
+  "eWayBillNo": "EWB-1170-3047",
+  "party": {
+    "name": "Laxmi Weaving Mills",
+    "gstin": "33AALFW5555M1Z1",
+    "state": "TN"
+  },
+  "lines": [
+    {
+      "lotCode": "LOT-GREY-4021",
+      "description": "Cotton Poplin 60x60",
+      "hsn": "5208",
+      "qty": 2542.19,
+      "unit": "MTR",
+      "rate": 139.43,
+      "amount": 354457.55
+    }
+  ],
+  "_confidence": {
+    "challanNo": 0.96,
+    "party.gstin": 0.95,
+    "lines.0.qty": 0.94
+  }
+}

@@ -1,0 +1,28 @@
+{
+  "challanNo": "CH-IN-2026-0020",
+  "direction": "INWARD",
+  "challanDate": "2026-12-07",
+  "vehicleNo": "MH-14-AB-7878",
+  "eWayBillNo": "EWB-7686-8672",
+  "party": {
+    "name": "Laxmi Weaving Mills",
+    "gstin": "33AALFW5555M1Z1",
+    "state": "TN"
+  },
+  "lines": [
+    {
+      "lotCode": "LOT-DYED-7710",
+      "description": "Dyed Viscose 44in",
+      "hsn": "5407",
+      "qty": 2731.52,
+      "unit": "PCS",
+      "rate": 82.79,
+      "amount": 226142.54
+    }
+  ],
+  "_confidence": {
+    "challanNo": 0.96,
+    "party.gstin": 0.95,
+    "lines.0.qty": 0.94
+  }
+}

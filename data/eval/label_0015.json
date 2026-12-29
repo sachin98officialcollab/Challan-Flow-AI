@@ -1,0 +1,37 @@
+{
+  "challanNo": "CH-IN-2026-0015",
+  "direction": "INWARD",
+  "challanDate": "2026-12-01",
+  "vehicleNo": "MH-14-AB-6492",
+  "eWayBillNo": "EWB-1198-1345",
+  "party": {
+    "name": "Nova Engineering",
+    "gstin": "27AABCN7777N1Z4",
+    "state": "MH"
+  },
+  "lines": [
+    {
+      "lotCode": "LOT-DYED-7710",
+      "description": "Dyed Viscose 44in",
+      "hsn": "5407",
+      "qty": 1407.22,
+      "unit": "DOZEN",
+      "rate": 59.71,
+      "amount": 84025.11
+    },
+    {
+      "lotCode": "LOT-PACK-3301",
+      "description": "Corrugated Box 5-ply",
+      "hsn": "4819",
+      "qty": 682.43,
+      "unit": "KG",
+      "rate": 485.88,
+      "amount": 331579.09
+    }
+  ],
+  "_confidence": {
+    "challanNo": 0.96,
+    "party.gstin": 0.95,
+    "lines.0.qty": 0.94
+  }
+}

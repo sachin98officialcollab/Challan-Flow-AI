@@ -1,0 +1,28 @@
+{
+  "challanNo": "CH-IN-2026-0013",
+  "direction": "INWARD",
+  "challanDate": "2026-12-23",
+  "vehicleNo": "MH-26-AB-6907",
+  "eWayBillNo": "EWB-6588-8213",
+  "party": {
+    "name": "Om Sai Processing",
+    "gstin": "24AAOCS9876L1Z8",
+    "state": "GJ"
+  },
+  "lines": [
+    {
+      "lotCode": "LOT-MACH-9088",
+      "description": "CNC Machined Flange",
+      "hsn": "7326",
+      "qty": 1312.91,
+      "unit": "KG",
+      "rate": 87.2,
+      "amount": 114485.75
+    }
+  ],
+  "_confidence": {
+    "challanNo": 0.96,
+    "party.gstin": 0.95,
+    "lines.0.qty": 0.94
+  }
+}

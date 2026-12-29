@@ -1,0 +1,28 @@
+{
+  "challanNo": "CH-OUT-2026-0004",
+  "direction": "OUTWARD",
+  "challanDate": "2026-12-13",
+  "vehicleNo": "MH-31-AB-5187",
+  "eWayBillNo": "EWB-1781-2342",
+  "party": {
+    "name": "Nova Engineering",
+    "gstin": "27AABCN7777N1Z4",
+    "state": "MH"
+  },
+  "lines": [
+    {
+      "lotCode": "LOT-DYED-7710",
+      "description": "Dyed Viscose 44in",
+      "hsn": "5407",
+      "qty": 773.01,
+      "unit": "KG",
+      "rate": 227.0,
+      "amount": 175473.27
+    }
+  ],
+  "_confidence": {
+    "challanNo": 0.96,
+    "party.gstin": 0.95,
+    "lines.0.qty": 0.94
+  }
+}

@@ -1,0 +1,37 @@
+{
+  "challanNo": "CH-IN-2026-0008",
+  "direction": "INWARD",
+  "challanDate": "2026-12-24",
+  "vehicleNo": "MH-14-AB-7831",
+  "eWayBillNo": "EWB-7618-9009",
+  "party": {
+    "name": "Shree Krishna Dyeing",
+    "gstin": "27AABCS1234H1Z5",
+    "state": "MH"
+  },
+  "lines": [
+    {
+      "lotCode": "LOT-STCH-1102",
+      "description": "Stitched Shirt Panel",
+      "hsn": "6205",
+      "qty": 1175.27,
+      "unit": "KG",
+      "rate": 483.7,
+      "amount": 568478.1
+    },
+    {
+      "lotCode": "LOT-PACK-3301",
+      "description": "Corrugated Box 5-ply",
+      "hsn": "4819",
+      "qty": 2006.14,
+      "unit": "MTR",
+      "rate": 58.88,
+      "amount": 118121.52
+    }
+  ],
+  "_confidence": {
+    "challanNo": 0.96,
+    "party.gstin": 0.95,
+    "lines.0.qty": 0.94
+  }
+}

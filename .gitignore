@@ -1,0 +1,8 @@
+node_modules/
+.next/
+.env
+.env.local
+.env.*.local
+data/eval/*.png
+tsconfig.tsbuildinfo
+.DS_Store

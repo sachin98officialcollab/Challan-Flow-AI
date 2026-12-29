@@ -1,0 +1,37 @@
+{
+  "challanNo": "CH-OUT-2026-0002",
+  "direction": "OUTWARD",
+  "challanDate": "2026-12-17",
+  "vehicleNo": "MH-26-AB-9384",
+  "eWayBillNo": "EWB-8262-7734",
+  "party": {
+    "name": "Om Sai Processing",
+    "gstin": "24AAOCS9876L1Z8",
+    "state": "GJ"
+  },
+  "lines": [
+    {
+      "lotCode": "LOT-PACK-3301",
+      "description": "Corrugated Box 5-ply",
+      "hsn": "4819",
+      "qty": 221.33,
+      "unit": "DOZEN",
+      "rate": 165.2,
+      "amount": 36563.72
+    },
+    {
+      "lotCode": "LOT-PACK-3301",
+      "description": "Corrugated Box 5-ply",
+      "hsn": "4819",
+      "qty": 2963.32,
+      "unit": "ROLL",
+      "rate": 100.47,
+      "amount": 297724.76
+    }
+  ],
+  "_confidence": {
+    "challanNo": 0.96,
+    "party.gstin": 0.95,
+    "lines.0.qty": 0.94
+  }
+}

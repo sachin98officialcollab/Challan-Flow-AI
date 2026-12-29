@@ -1,0 +1,46 @@
+{
+  "challanNo": "CH-IN-2026-0019",
+  "direction": "INWARD",
+  "challanDate": "2026-12-04",
+  "vehicleNo": "MH-48-AB-4887",
+  "eWayBillNo": "EWB-7937-5514",
+  "party": {
+    "name": "Shree Krishna Dyeing",
+    "gstin": "27AABCS1234H1Z5",
+    "state": "MH"
+  },
+  "lines": [
+    {
+      "lotCode": "LOT-STCH-1102",
+      "description": "Stitched Shirt Panel",
+      "hsn": "6205",
+      "qty": 828.45,
+      "unit": "DOZEN",
+      "rate": 236.44,
+      "amount": 195878.72
+    },
+    {
+      "lotCode": "LOT-STCH-1102",
+      "description": "Stitched Shirt Panel",
+      "hsn": "6205",
+      "qty": 222.63,
+      "unit": "DOZEN",
+      "rate": 421.28,
+      "amount": 93789.57
+    },
+    {
+      "lotCode": "LOT-GREY-4021",
+      "description": "Cotton Poplin 60x60",
+      "hsn": "5208",
+      "qty": 1643.78,
+      "unit": "DOZEN",
+      "rate": 408.67,
+      "amount": 671763.57
+    }
+  ],
+  "_confidence": {
+    "challanNo": 0.96,
+    "party.gstin": 0.95,
+    "lines.0.qty": 0.94
+  }
+}

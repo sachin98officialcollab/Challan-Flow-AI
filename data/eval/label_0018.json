@@ -1,0 +1,46 @@
+{
+  "challanNo": "CH-OUT-2026-0018",
+  "direction": "OUTWARD",
+  "challanDate": "2026-12-19",
+  "vehicleNo": "MH-22-AB-5125",
+  "eWayBillNo": "EWB-2768-1262",
+  "party": {
+    "name": "Balaji Textiles",
+    "gstin": "27AACCB4321K1Z2",
+    "state": "MH"
+  },
+  "lines": [
+    {
+      "lotCode": "LOT-STCH-1102",
+      "description": "Stitched Shirt Panel",
+      "hsn": "6205",
+      "qty": 242.59,
+      "unit": "DOZEN",
+      "rate": 172.01,
+      "amount": 41727.91
+    },
+    {
+      "lotCode": "LOT-MACH-9088",
+      "description": "CNC Machined Flange",
+      "hsn": "7326",
+      "qty": 1584.75,
+      "unit": "PCS",
+      "rate": 106.28,
+      "amount": 168427.23
+    },
+    {
+      "lotCode": "LOT-GREY-4021",
+      "description": "Cotton Poplin 60x60",
+      "hsn": "5208",
+      "qty": 1616.53,
+      "unit": "PCS",
+      "rate": 86.19,
+      "amount": 139328.72
+    }
+  ],
+  "_confidence": {
+    "challanNo": 0.96,
+    "party.gstin": 0.95,
+    "lines.0.qty": 0.94
+  }
+}

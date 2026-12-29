@@ -1,0 +1,28 @@
+{
+  "challanNo": "CH-IN-2026-0006",
+  "direction": "INWARD",
+  "challanDate": "2026-12-27",
+  "vehicleNo": "MH-29-AB-9222",
+  "eWayBillNo": "EWB-6044-2879",
+  "party": {
+    "name": "Balaji Textiles",
+    "gstin": "27AACCB4321K1Z2",
+    "state": "MH"
+  },
+  "lines": [
+    {
+      "lotCode": "LOT-MACH-9088",
+      "description": "CNC Machined Flange",
+      "hsn": "7326",
+      "qty": 2625.79,
+      "unit": "MTR",
+      "rate": 354.19,
+      "amount": 930028.56
+    }
+  ],
+  "_confidence": {
+    "challanNo": 0.96,
+    "party.gstin": 0.95,
+    "lines.0.qty": 0.94
+  }
+}

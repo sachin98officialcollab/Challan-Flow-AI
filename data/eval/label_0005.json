@@ -1,0 +1,28 @@
+{
+  "challanNo": "CH-OUT-2026-0005",
+  "direction": "OUTWARD",
+  "challanDate": "2026-12-21",
+  "vehicleNo": "MH-40-AB-4968",
+  "eWayBillNo": "EWB-2589-2637",
+  "party": {
+    "name": "Balaji Textiles",
+    "gstin": "27AACCB4321K1Z2",
+    "state": "MH"
+  },
+  "lines": [
+    {
+      "lotCode": "LOT-GREY-4021",
+      "description": "Cotton Poplin 60x60",
+      "hsn": "5208",
+      "qty": 2803.74,
+      "unit": "MTR",
+      "rate": 52.03,
+      "amount": 145878.59
+    }
+  ],
+  "_confidence": {
+    "challanNo": 0.96,
+    "party.gstin": 0.95,
+    "lines.0.qty": 0.94
+  }
+}

@@ -1,0 +1,28 @@
+{
+  "challanNo": "CH-OUT-2026-0012",
+  "direction": "OUTWARD",
+  "challanDate": "2026-12-03",
+  "vehicleNo": "MH-14-AB-5298",
+  "eWayBillNo": "EWB-6429-6398",
+  "party": {
+    "name": "Nova Engineering",
+    "gstin": "27AABCN7777N1Z4",
+    "state": "MH"
+  },
+  "lines": [
+    {
+      "lotCode": "LOT-STCH-1102",
+      "description": "Stitched Shirt Panel",
+      "hsn": "6205",
+      "qty": 251.19,
+      "unit": "DOZEN",
+      "rate": 485.99,
+      "amount": 122075.83
+    }
+  ],
+  "_confidence": {
+    "challanNo": 0.96,
+    "party.gstin": 0.95,
+    "lines.0.qty": 0.94
+  }
+}

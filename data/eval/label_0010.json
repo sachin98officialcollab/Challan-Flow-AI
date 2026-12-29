@@ -1,0 +1,46 @@
+{
+  "challanNo": "CH-IN-2026-0010",
+  "direction": "INWARD",
+  "challanDate": "2026-12-10",
+  "vehicleNo": "MH-39-AB-1745",
+  "eWayBillNo": "EWB-3796-3171",
+  "party": {
+    "name": "Balaji Textiles",
+    "gstin": "27AACCB4321K1Z2",
+    "state": "MH"
+  },
+  "lines": [
+    {
+      "lotCode": "LOT-MACH-9088",
+      "description": "CNC Machined Flange",
+      "hsn": "7326",
+      "qty": 2188.32,
+      "unit": "PCS",
+      "rate": 124.72,
+      "amount": 272927.27
+    },
+    {
+      "lotCode": "LOT-DYED-7710",
+      "description": "Dyed Viscose 44in",
+      "hsn": "5407",
+      "qty": 854.72,
+      "unit": "PCS",
+      "rate": 468.67,
+      "amount": 400581.62
+    },
+    {
+      "lotCode": "LOT-MACH-9088",
+      "description": "CNC Machined Flange",
+      "hsn": "7326",
+      "qty": 2311.33,
+      "unit": "PCS",
+      "rate": 98.76,
+      "amount": 228266.95
+    }
+  ],
+  "_confidence": {
+    "challanNo": 0.96,
+    "party.gstin": 0.95,
+    "lines.0.qty": 0.94
+  }
+}

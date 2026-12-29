@@ -1,0 +1,28 @@
+{
+  "challanNo": "CH-OUT-2026-0003",
+  "direction": "OUTWARD",
+  "challanDate": "2026-12-02",
+  "vehicleNo": "MH-22-AB-6825",
+  "eWayBillNo": "EWB-1975-1909",
+  "party": {
+    "name": "Om Sai Processing",
+    "gstin": "24AAOCS9876L1Z8",
+    "state": "GJ"
+  },
+  "lines": [
+    {
+      "lotCode": "LOT-STCH-1102",
+      "description": "Stitched Shirt Panel",
+      "hsn": "6205",
+      "qty": 119.72,
+      "unit": "PCS",
+      "rate": 126.74,
+      "amount": 15173.31
+    }
+  ],
+  "_confidence": {
+    "challanNo": 0.96,
+    "party.gstin": 0.95,
+    "lines.0.qty": 0.94
+  }
+}

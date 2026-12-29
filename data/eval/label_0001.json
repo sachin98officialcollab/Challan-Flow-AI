@@ -1,0 +1,28 @@
+{
+  "challanNo": "CH-IN-2026-0842",
+  "direction": "INWARD",
+  "challanDate": "2026-12-18",
+  "vehicleNo": "MH-12-AB-1234",
+  "eWayBillNo": "EWB-3419-8821",
+  "party": {
+    "name": "Shree Krishna Dyeing",
+    "gstin": "27AABCS1234H1Z5",
+    "state": "MH"
+  },
+  "lines": [
+    {
+      "lotCode": "LOT-GREY-4021",
+      "description": "Cotton Poplin 60x60",
+      "hsn": "5208",
+      "qty": 2340.0,
+      "unit": "MTR",
+      "rate": 142.0,
+      "amount": 332280.0
+    }
+  ],
+  "_confidence": {
+    "challanNo": 0.99,
+    "party.gstin": 0.98,
+    "lines.0.qty": 0.97
+  }
+}
