@@ -186,6 +186,7 @@ export const DEMO_CHALLANS = [
     lines: [
       {
         id: "line-1",
+        lotId: "lot-1",
         lotCode: "LOT-GREY-4021",
         description: "Cotton Poplin 60x60",
         hsn: "5208",
@@ -193,6 +194,18 @@ export const DEMO_CHALLANS = [
         unit: "MTR",
         rate: 142,
         amount: 332280,
+        lot: {
+          id: "lot-1",
+          lotCode: "LOT-GREY-4021",
+          name: "Cotton Poplin 60x60",
+          description: "Cotton Poplin 60x60",
+          hsn: "5208",
+          unit: "MTR",
+          rate: 142,
+          party: DEMO_PARTIES[0],
+          partyId: "party-1",
+        },
+        party: DEMO_PARTIES[0],
       },
     ],
     totalQty: 2340,
@@ -216,6 +229,7 @@ export const DEMO_CHALLANS = [
     lines: [
       {
         id: "line-2",
+        lotId: "lot-1",
         lotCode: "LOT-GREY-4021",
         description: "Cotton Poplin 60x60",
         hsn: "5208",
@@ -223,6 +237,18 @@ export const DEMO_CHALLANS = [
         unit: "MTR",
         rate: 142,
         amount: 355000,
+        lot: {
+          id: "lot-1",
+          lotCode: "LOT-GREY-4021",
+          name: "Cotton Poplin 60x60",
+          description: "Cotton Poplin 60x60",
+          hsn: "5208",
+          unit: "MTR",
+          rate: 142,
+          party: DEMO_PARTIES[0],
+          partyId: "party-1",
+        },
+        party: DEMO_PARTIES[0],
       },
     ],
     totalQty: 2500,
