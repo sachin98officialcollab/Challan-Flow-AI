@@ -53,7 +53,10 @@ const tools = {
   compute_excess(args: { lostQty: number; allowedPct: number; outwardQty: number }) {
     const allowedQty = (args.allowedPct / 100) * args.outwardQty;
     const excess = Math.max(0, args.lostQty - allowedQty);
-    return { allowedQty: Number(allowedQty.toFixed(2)), excessQty: Number(excess.toFixed(2)) };
+    return {
+      allowedQty: Number(allowedQty.toFixed(2)),
+      excessQty: Number(excess.toFixed(2)),
+    };
   },
   section_143(args: { outwardDate: string; today?: string }) {
     const out = new Date(args.outwardDate).getTime();
@@ -77,13 +80,18 @@ Respond ONLY with JSON:
 async function callGemmaForStep(
   history: string,
 ): Promise<{ thought: string; tool: string; args: Record<string, unknown> }> {
-  const host = process.env.OLLAMA_HOST ?? "http://localhost:11434";
-  const model = process.env.AGENT_MODEL ?? process.env.GEMMA_MODEL ?? "gemma3:4b";
+  const baseHost = process.env.OLLAMA_HOST;
+  if (!baseHost || process.env.CF_PAGES === "1") {
+    throw new Error("Ollama unavailable on edge");
+  }
 
-  const res = await fetch(`${host}/api/chat`, {
+  const model =
+    process.env.AGENT_MODEL ?? process.env.GEMMA_MODEL ?? "gemma3:4b";
+
+  const res = await fetch(`${baseHost}/api/chat`, {
     method: "POST",
     headers: { "Content-Type": "application/json" },
-    signal: AbortSignal.timeout(8000),
+    signal: AbortSignal.timeout(2500),
     body: JSON.stringify({
       model,
       stream: false,
@@ -124,7 +132,11 @@ export async function runReconcileAgent(input: {
 
   let shrinkage = { lostQty: 0, shrinkagePct: 0 };
   let excess = { allowedQty: 0, excessQty: 0 };
-  let s143: { daysSinceOutward: number; daysRemaining180: number; level: "none" | "warning" | "critical" } = {
+  let s143: {
+    daysSinceOutward: number;
+    daysRemaining180: number;
+    level: "none" | "warning" | "critical";
+  } = {
     daysSinceOutward: 0,
     daysRemaining180: 180,
     level: "none",
@@ -139,15 +151,28 @@ export async function runReconcileAgent(input: {
       break;
     }
 
-    trace.push({ step: i, thought: action.thought, tool: action.tool, args: action.args, observation: null });
+    trace.push({
+      step: i,
+      thought: action.thought,
+      tool: action.tool,
+      args: action.args,
+      observation: null,
+    });
     if (action.tool === "done") break;
 
     let obs: unknown = null;
     if (action.tool === "get_shrinkage") {
-      shrinkage = tools.get_shrinkage({ outwardQty: lot.outwardQty, returnedQty: lot.returnedQty });
+      shrinkage = tools.get_shrinkage({
+        outwardQty: lot.outwardQty,
+        returnedQty: lot.returnedQty,
+      });
       obs = shrinkage;
     } else if (action.tool === "compute_excess") {
-      excess = tools.compute_excess({ lostQty: shrinkage.lostQty, allowedPct: tolerance.allowedShrinkagePct, outwardQty: lot.outwardQty });
+      excess = tools.compute_excess({
+        lostQty: shrinkage.lostQty,
+        allowedPct: tolerance.allowedShrinkagePct,
+        outwardQty: lot.outwardQty,
+      });
       obs = excess;
     } else if (action.tool === "section_143") {
       s143 = tools.section_143({ outwardDate: lot.outwardDate });
@@ -157,9 +182,11 @@ export async function runReconcileAgent(input: {
     history += `\nStep ${i}: tool=${action.tool} -> ${JSON.stringify(obs)}`;
   }
 
-  // Deterministic fallback trace (also guarantees valid math when Ollama is off)
   if (trace.length === 0) {
-    shrinkage = tools.get_shrinkage({ outwardQty: lot.outwardQty, returnedQty: lot.returnedQty });
+    shrinkage = tools.get_shrinkage({
+      outwardQty: lot.outwardQty,
+      returnedQty: lot.returnedQty,
+    });
     trace.push({
       step: 1,
       thought: "Compute shrinkage from outward vs returned quantity.",
@@ -170,12 +197,20 @@ export async function runReconcileAgent(input: {
   }
 
   if (excess.excessQty === 0 && shrinkage.lostQty > 0) {
-    excess = tools.compute_excess({ lostQty: shrinkage.lostQty, allowedPct: tolerance.allowedShrinkagePct, outwardQty: lot.outwardQty });
+    excess = tools.compute_excess({
+      lostQty: shrinkage.lostQty,
+      allowedPct: tolerance.allowedShrinkagePct,
+      outwardQty: lot.outwardQty,
+    });
     trace.push({
       step: trace.length + 1,
       thought: "Compare lost quantity against allowed shrinkage tolerance.",
       tool: "compute_excess",
-      args: { lostQty: shrinkage.lostQty, allowedPct: tolerance.allowedShrinkagePct, outwardQty: lot.outwardQty },
+      args: {
+        lostQty: shrinkage.lostQty,
+        allowedPct: tolerance.allowedShrinkagePct,
+        outwardQty: lot.outwardQty,
+      },
       observation: excess,
     });
   }
@@ -212,7 +247,7 @@ export async function runReconcileAgent(input: {
     section143Alert: s143,
     trace,
     modelUsed: usedGemma
-      ? (process.env.AGENT_MODEL ?? process.env.GEMMA_MODEL ?? "gemma3:4b")
+      ? process.env.AGENT_MODEL ?? process.env.GEMMA_MODEL ?? "gemma3:4b"
       : "gemma3:4b · deterministic tool fallback",
   };
 }
