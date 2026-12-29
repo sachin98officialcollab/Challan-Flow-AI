@@ -52,16 +52,16 @@ export default function LandingPage() {
 
           <div className="flex items-center gap-3">
             <Link
-              href="/login"
+              href="/judge"
               className="rounded-lg px-4 py-2 text-sm font-medium text-slate-300 transition hover:bg-white/10 hover:text-white"
             >
-              Sign In
+              Judge Demo
             </Link>
             <Link
-              href="/register"
+              href="/gemma-demo"
               className="glow-cyan inline-flex items-center gap-1.5 rounded-lg bg-sky-400 px-4 py-2 text-sm font-semibold text-slate-950 transition hover:bg-sky-300"
             >
-              Start Factory Workspace
+              Open Gemma Demo
               <ArrowRight className="h-4 w-4" />
             </Link>
           </div>

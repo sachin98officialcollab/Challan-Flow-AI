@@ -64,7 +64,7 @@ export default function LoginPage() {
             </div>
           )}
 
-          <form onSubmit={handleSubmit} className="mt-6 space-y-5">
+          <div className="mb-4 rounded-xl border border-teal-400/40 bg-teal-400/10 p-3 text-xs text-teal-200"><strong>Judges:</strong> no login needed → <a href="/judge" className="underline font-semibold">Judge Workspace</a> or <a href="/gemma-demo" className="underline font-semibold">Gemma Demo</a></div><form onSubmit={handleSubmit} className="mt-6 space-y-5">
             <div>
               <label className="block text-xs font-medium uppercase tracking-wider text-slate-400">
                 Work Email

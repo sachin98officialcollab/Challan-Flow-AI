@@ -112,7 +112,7 @@ export default function RegisterPage() {
             </div>
           )}
 
-          <form onSubmit={handleSubmit} className="mt-6 space-y-6">
+          <div className="mb-4 rounded-xl border border-teal-400/40 bg-teal-400/10 p-3 text-xs text-teal-200"><strong>Judges:</strong> use <a href="/judge" className="underline font-semibold">Judge Workspace</a> or <a href="/gemma-demo" className="underline font-semibold">Gemma Demo</a> (no DB required).</div><form onSubmit={handleSubmit} className="mt-6 space-y-6">
             {/* Factory Details */}
             <div>
               <h2 className="text-xs font-semibold uppercase tracking-wider text-amber-400">
