@@ -1,39 +1,48 @@
 "use client";
 
 import { FormEvent, useState } from "react";
-import { useRouter } from "next/navigation";
 import Link from "next/link";
-import { Loader2, Lock, Mail, ShieldAlert } from "lucide-react";
+import { Loader2, Lock, Mail, ShieldAlert, ShieldCheck } from "lucide-react";
 
 export default function LoginPage() {
-  const router = useRouter();
   const [email, setEmail] = useState("sachin98official@gmail.com");
   const [password, setPassword] = useState("demo-password");
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
 
-  async function onSubmit(e: FormEvent) {
-    e.preventDefault();
+  async function doLogin(targetEmail: string, targetPassword: string) {
     setLoading(true);
     setError(null);
     try {
       const res = await fetch("/api/auth/login", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ email, password }),
+        body: JSON.stringify({ email: targetEmail, password: targetPassword }),
       });
-      const data = await res.json().catch(() => ({}));
-      if (!res.ok) {
-        throw new Error(data?.error || "Sign in failed");
+
+      const text = await res.text();
+      let data: any = {};
+      try {
+        data = text ? JSON.parse(text) : {};
+      } catch {
+        throw new Error("Server returned a non-JSON response. Cloudflare Worker may be rebuilding.");
       }
-      const target = data?.redirectTo || "/app";
-      router.push(target);
-      router.refresh();
+
+      if (!res.ok || data.ok === false) {
+        throw new Error(data.error || "Sign in failed");
+      }
+
+      const target = data.redirectTo || (String(targetEmail).includes("owner") ? "/owner" : "/app");
+      window.location.assign(target);
     } catch (err) {
       setError((err as Error)?.message || "Sign in failed");
-    } finally {
       setLoading(false);
     }
+  }
+
+  function onSubmit(e: FormEvent) {
+    e.preventDefault();
+    void doLogin(email, password);
   }
 
   return (
@@ -48,24 +57,13 @@ export default function LoginPage() {
 
         <h1 className="text-xl font-bold text-white">Sign in to workspace</h1>
         <p className="mt-1 text-xs text-slate-400">
-          Access your factory challan ledger, inventory &amp; ITC-04 reports.
+          Owner console, factory ledger, inventory &amp; ITC-04 reports.
         </p>
-
-        <div className="mt-4 rounded-xl border border-teal-400/40 bg-teal-400/10 p-3 text-xs text-teal-200">
-          <strong>Demo / Judges:</strong>{" "}
-          <Link href="/gemma-demo" className="font-semibold underline">
-            Open Gemma Demo
-          </Link>{" "}
-          or{" "}
-          <Link href="/judge" className="font-semibold underline">
-            Judge Workspace
-          </Link>
-        </div>
 
         {error && (
           <div className="mt-4 flex items-center gap-2 rounded-xl border border-rose-400/40 bg-rose-500/10 px-3 py-2.5 text-xs text-rose-200">
-            <ShieldAlert className="h-4 w-4" />
-            {error}
+            <ShieldAlert className="h-4 w-4 shrink-0" />
+            <span>{error}</span>
           </div>
         )}
 
@@ -112,12 +110,35 @@ export default function LoginPage() {
           </button>
         </form>
 
+        <div className="mt-4 grid grid-cols-2 gap-2">
+          <button
+            type="button"
+            disabled={loading}
+            onClick={() => void doLogin("owner@challanflow.ai", "demo-password")}
+            className="flex items-center justify-center gap-1.5 rounded-xl border border-sky-400/30 bg-sky-400/10 px-3 py-2.5 text-xs font-semibold text-sky-200 hover:bg-sky-400/20 disabled:opacity-60"
+          >
+            <ShieldCheck className="h-3.5 w-3.5" />
+            Owner Console
+          </button>
+          <button
+            type="button"
+            disabled={loading}
+            onClick={() => void doLogin("vikram@suratsmoke.in", "demo-password")}
+            className="flex items-center justify-center gap-1.5 rounded-xl border border-teal-400/30 bg-teal-400/10 px-3 py-2.5 text-xs font-semibold text-teal-200 hover:bg-teal-400/20 disabled:opacity-60"
+          >
+            Factory Demo
+          </button>
+        </div>
+
         <div className="mt-5 flex items-center justify-between text-xs text-slate-400">
-          <Link href="/register" className="hover:text-slate-200">
-            Register your factory
-          </Link>
           <Link href="/gemma-demo" className="text-sky-300 hover:underline">
-            Skip login → Gemma Demo
+            Gemma Demo
+          </Link>
+          <Link href="/judge" className="text-sky-300 hover:underline">
+            Judge Workspace
+          </Link>
+          <Link href="/register" className="hover:text-slate-200">
+            Register
           </Link>
         </div>
       </div>

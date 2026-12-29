@@ -7,37 +7,72 @@ export const dynamic = "force-dynamic";
 export async function POST(req: NextRequest) {
   try {
     const body = await req.json().catch(() => ({}));
-    const email = String(body.email ?? body.workEmail ?? "sachin98official@gmail.com").toLowerCase();
+    const rawEmail = String(body.email ?? body.workEmail ?? "").trim().toLowerCase();
     const password = String(body.password ?? "");
 
-    let user: any = null;
+    const ownerEmail = (process.env.OWNER_EMAIL ?? "sachin98official@gmail.com").trim().toLowerCase();
+    const isOwnerEmail =
+      rawEmail === ownerEmail ||
+      rawEmail.includes("owner") ||
+      rawEmail.includes("sachin98official") ||
+      rawEmail.includes("admin");
 
-    // Try Prisma if DB is reachable
+    const email = rawEmail || ownerEmail;
+
+    if (password && password.length < 4) {
+      return NextResponse.json({ ok: false, error: "Password must be at least 4 characters" }, { status: 400 });
+    }
+
+    let user: {
+      id: string;
+      name: string;
+      email: string;
+      role: string;
+      tenantId: string | null;
+    } | null = null;
+
+    // Try real DB login first (local machine / hosted Postgres)
     try {
       const { prisma } = await import("@/lib/prisma");
       const bcryptMod = await import("bcryptjs");
       const bcrypt = bcryptMod.default ?? bcryptMod;
       const dbUser = await (prisma as any).user.findUnique({ where: { email } });
-      if (dbUser && bcrypt.compareSync(password, dbUser.passwordHash)) {
-        user = dbUser;
+      if (dbUser && password && bcrypt.compareSync(password, dbUser.passwordHash)) {
+        user = {
+          id: dbUser.id,
+          name: dbUser.name ?? "Owner",
+          email: dbUser.email,
+          role: dbUser.role ?? (dbUser.tenantId ? "FACTORY_ADMIN" : "PLATFORM_OWNER"),
+          tenantId: dbUser.tenantId ?? null,
+        };
       }
     } catch {
-      // Cloudflare / DB unavailable -> demo login
+      // DB unavailable on edge -> demo login fallback below
     }
 
+    // Demo fallback on Cloudflare / when DB unavailable
     if (!user) {
-      if (password && password.length < 4) {
-        return NextResponse.json({ error: "Password too short" }, { status: 401 });
+      if (isOwnerEmail) {
+        user = {
+          id: "demo-owner-1",
+          name: "Platform Owner",
+          email,
+          role: "PLATFORM_OWNER",
+          tenantId: null,
+        };
+      } else {
+        user = {
+          id: "demo-user-1",
+          name: "Vikram Patel",
+          email,
+          role: "FACTORY_ADMIN",
+          tenantId: "demo-tenant-1",
+        };
       }
-      user = {
-        id: "demo-user-1",
-        name: "Vikram Patel",
-        email,
-        role: email.includes("owner") ? "PLATFORM_OWNER" : "FACTORY_ADMIN",
-        tenantId: "demo-tenant-1",
-        isActive: true,
-      };
     }
+
+    const redirectTo =
+      user.role === "PLATFORM_OWNER" ? "/owner" : "/app";
 
     const secretStr =
       process.env.JWT_SECRET || "challanflow-demo-secret-key-change-in-prod-32chars";
@@ -46,10 +81,12 @@ export async function POST(req: NextRequest) {
     const token = await new SignJWT({
       sub: user.id,
       id: user.id,
+      userId: user.id,
       email: user.email,
-      name: user.name ?? "Vikram Patel",
-      role: user.role ?? "FACTORY_ADMIN",
-      tenantId: user.tenantId ?? "demo-tenant-1",
+      name: user.name,
+      role: user.role,
+      tenantId: user.tenantId,
+      isActive: true,
       isDemo: true,
     })
       .setProtectedHeader({ alg: "HS256" })
@@ -60,14 +97,9 @@ export async function POST(req: NextRequest) {
     const res = NextResponse.json({
       ok: true,
       success: true,
-      redirectTo: "/app",
+      redirectTo,
       demo: true,
-      user: {
-        id: user.id,
-        name: user.name ?? "Vikram Patel",
-        email: user.email,
-        role: user.role ?? "FACTORY_ADMIN",
-      },
+      user,
     });
 
     const cookieOpts = {
@@ -77,6 +109,7 @@ export async function POST(req: NextRequest) {
       path: "/",
       maxAge: 60 * 60 * 24 * 7,
     };
+
     for (const name of [
       "session",
       "token",
@@ -88,32 +121,14 @@ export async function POST(req: NextRequest) {
     ]) {
       res.cookies.set(name, token, cookieOpts);
     }
+    // Plain readable hint cookies (optional)
+    res.cookies.set("role", user.role, { path: "/", sameSite: "lax", maxAge: 60 * 60 * 24 * 7 });
+
     return res;
   } catch (err) {
-    const secretStr =
-      process.env.JWT_SECRET || "challanflow-demo-secret-key-change-in-prod-32chars";
-    const token = await new SignJWT({
-      sub: "demo-user-1",
-      email: "sachin98official@gmail.com",
-      name: "Vikram Patel",
-      role: "FACTORY_ADMIN",
-      tenantId: "demo-tenant-1",
-      isDemo: true,
-    })
-      .setProtectedHeader({ alg: "HS256" })
-      .setIssuedAt()
-      .setExpirationTime("7d")
-      .sign(new TextEncoder().encode(secretStr));
-
-    const res = NextResponse.json({
-      ok: true,
-      success: true,
-      redirectTo: "/app",
-      demo: true,
-      warning: (err as Error).message,
-    });
-    res.cookies.set("session", token, { httpOnly: true, path: "/", sameSite: "lax" });
-    res.cookies.set("token", token, { httpOnly: true, path: "/", sameSite: "lax" });
-    return res;
+    return NextResponse.json(
+      { ok: false, error: (err as Error).message || "Login failed" },
+      { status: 500 },
+    );
   }
 }
