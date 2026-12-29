@@ -10,16 +10,18 @@ export async function GET() {
 
 export async function POST(req: NextRequest) {
   const body = await req.json().catch(() => ({}));
-  const created = {
-    id: `party-${Date.now()}`,
-    tenantId: "demo-tenant-1",
-    name: body.name || "New Party",
-    gstin: body.gstin || "27AABCS1234H1Z5",
-    state: body.state || "MH",
-    allowedShrinkagePct: Number(body.allowedShrinkagePct ?? 3),
-    tolerancePct: Number(body.allowedShrinkagePct ?? 3),
-    isActive: true,
-    status: "ACTIVE",
-  };
-  return NextResponse.json({ ok: true, party: created });
+  return NextResponse.json({
+    ok: true,
+    party: {
+      id: `party-${Date.now()}`,
+      tenantId: "demo-tenant-1",
+      name: body.name || "New Party",
+      gstin: body.gstin || "27AABCS1234H1Z5",
+      state: body.state || "MH",
+      allowedShrinkagePct: Number(body.allowedShrinkagePct ?? 3),
+      tolerancePct: Number(body.allowedShrinkagePct ?? 3),
+      isActive: true,
+      status: "ACTIVE",
+    },
+  });
 }
